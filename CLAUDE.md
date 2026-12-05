@@ -1,8 +1,5 @@
 # nix-home
 
-`homeConfigurations.fourside` のほかに、別の flake から取り込まれる
-`homeManagerModules.default` としても使われる。
-
 このファイルには、`flake.nix` / `home.nix` / `modules/` のコメントから読み取れない
 背景・前提・運用だけを書く。
 
