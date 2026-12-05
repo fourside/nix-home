@@ -1,6 +1,5 @@
 # nix-home
 
-fourside の個人用 home-manager 構成。WSL で普段使う CLI ツールを宣言的に管理する。
 `homeConfigurations.fourside` のほかに、別の flake から取り込まれる
 `homeManagerModules.default` としても使われる。
 
