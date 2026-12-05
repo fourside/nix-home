@@ -1,8 +1,7 @@
 { pkgs, ... }:
 let
-  # 名前を借りているのは、呼び出し側がこの名前を直に持っているため。~/.bashrc は
-  # nix 管理外で、そこに BROWSER の値と open の別名として書かれている。元にした
-  # wslu は開発が終了し、nixpkgs からも Ubuntu 26.04 の apt からも消えた。
+  # wslu の wslview の代わりで、名前と使い方を揃えてある。wslu は開発が終了し、
+  # nixpkgs からも Ubuntu 26.04 の apt からも消えた。
   #
   # 対象は argv ではなく base64 で運ぶ。argv 経由だと日本語 Windows の ANSI
   # コードページとして解釈されて非 ASCII のパスが化け、URL のクエリの & や
