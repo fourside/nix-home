@@ -1,9 +1,8 @@
 # nix-home
 
 fourside の個人用 home-manager 構成。WSL で普段使う CLI ツールを宣言的に管理する。
-業務用のマシンでは、非公開の別リポジトリがこの flake を input として読み込み、
-`homeManagerModules.default` に業務用のツールを足して使う。単独の環境では
-`homeConfigurations.fourside` をそのまま使う。
+`homeConfigurations.fourside` のほかに、別の flake から取り込まれる
+`homeManagerModules.default` としても使われる。
 
 このファイルには、`flake.nix` / `home.nix` / `modules/` のコメントから読み取れない
 背景・前提・運用だけを書く。
@@ -31,7 +30,7 @@ fourside の個人用 home-manager 構成。WSL で普段使う CLI ツールを
 `.bashrc` の関数は非対話シェルから見えないので、process-compose の各プロセス・スクリプト・
 コーディングエージェントの Bash から呼べない。エイリアスや `READLINE_LINE` を書き換える関数の
 ようにシェルの中でしか動かない定義は、`modules/bashrc.nix` が置く `~/.config/bash/nix-home.sh`
-に書く。業務用の構成は同じ形で `~/.config/bash/nix-config.sh` を置く。
+に書く。
 
 ## 環境
 
@@ -47,16 +46,14 @@ fourside の個人用 home-manager 構成。WSL で普段使う CLI ツールを
     source より手前で `.bashrc` を読み、対話非ログインシェルは `.profile` を読まないので、
     `.bashrc` の時点では Nix のパスがまだ無い。
   - `fnm env --use-on-cd` と `mise activate` の eval。
-  - `~/.config/bash/nix-home.sh` と `~/.config/bash/nix-config.sh` を存在ガード付きで
-    source する 2 行。
+  - `~/.config/bash/nix-home.sh` を存在ガード付きで source する行。
 - クリーンシェルの検証は `env -i HOME=$HOME USER=fourside TERM=$TERM bash -li` で行う。
   `nix.sh` は環境変数 `USER` が無いと本体を丸ごと skip する。
 
 ## 運用
 
-- 単独の環境での反映: `home-manager switch --flake ~/dev/nix-home#fourside`
-- 一括更新: `nix flake update` → switch。取り込む側は、こちらを push した後に
-  `nix flake update personal` で追従する。
+- 反映: `home-manager switch --flake ~/dev/nix-home#fourside`
+- 一括更新: `nix flake update` → switch。
 - **新規ファイルは switch 前に `git add` する。** flake は未トラッキングのファイルを無視する。
   追跡済みファイルの未コミット編集は反映される。
 - switch で herdr の版が上がると、protocol が変わる版では herdr のサーバを作り直すまで
