@@ -1,0 +1,41 @@
+# 背景を塗らずに端末のものを透かす。色名 "default" が端末既定色を指す。
+# 組み込みテーマは 12 個とも背景を塗るので、自前で持つしかない。
+# 既定テーマとの差分は body.bgColor の 1 行だけ。部分定義でも動くが、
+# 残りの色が何になるかがファイルから読めなくなるので全量を置いている。
+# ダイアログはログの上に重なるため、可読性を優先して不透明のままにする。
+style:
+  name: "Default"
+  body:
+    fgColor: white
+    bgColor: default
+    secondaryTextColor: yellow
+    tertiaryTextColor: green
+    borderColor: white
+  stat_table:
+    keyFgColor: yellow
+    valueFgColor: white
+    logoColor: yellow
+  proc_table:
+    fgColor: lightskyblue
+    fgWarning: yellow
+    fgPending: grey
+    fgCompleted: lightgreen
+    fgError: red
+    headerFgColor: white
+  help:
+    fgColor: black
+    keyColor: white
+    hlColor: green
+    categoryFgColor: lightskyblue
+  dialog:
+    fgColor: cadetblue
+    bgColor: black
+    contrastBgColor: blue
+    attentionBgColor: red
+    buttonFgColor: black
+    buttonBgColor: lightskyblue
+    buttonFocusFgColor: black
+    buttonFocusBgColor: dodgerblue
+    labelFgColor: yellow
+    fieldFgColor: black
+    fieldBgColor: lightskyblue

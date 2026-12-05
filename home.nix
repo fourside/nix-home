@@ -1,0 +1,70 @@
+{ pkgs, ... }:
+{
+  # ツール固有の設定が嵩むものは modules/ に切り出す。
+  # 分割したファイルは switch 前に git add が要る (flake は未トラッキングを無視する)。
+  imports = [
+    ./modules/process-compose.nix
+    ./modules/notify.nix
+    ./modules/clip.nix
+    ./modules/wslview.nix
+    ./modules/obsidian.nix
+  ];
+
+  # home-manager 自身を CLI として使えるようにする。
+  programs.home-manager.enable = true;
+
+  # switch のたびに未読ニュース件数を通知させない。notify-send を PATH に
+  # 置いたことで既定の notify がトーストとして出るようになったため。
+  # 抑止するのは通知だけで、内容は home-manager news でいつでも読める。
+  news.display = "silent";
+
+  # Nix 自体の設定 (~/.config/nix/nix.conf) を宣言的に管理する。
+  # nix.settings は nix.package (nix 本体) の指定を要求し管理範囲が広がるため、
+  # 設定ファイルだけを管理する xdg.configFile を使う。
+  xdg.configFile."nix/nix.conf".text = ''
+    experimental-features = nix-command flakes
+  '';
+
+  # Nix プロファイル配下のフォントを fontconfig に見せる。これが無いと
+  # home.packages で入れたフォントを Chrome のようなシステム側のアプリが拾えない。
+  fonts.fontconfig.enable = true;
+
+  # このリポジトリはパッケージ供給に専念する。
+  # シェル初期化 (.bashrc) は既存のカスタム設定を尊重し home-manager では管理しない。
+  home.packages = [
+    # 安定した単体ツール
+    pkgs.git # 本体のみ。~/.gitconfig は既存のものをそのまま使う
+    pkgs.gh
+    pkgs.jq
+    pkgs.fd # find の高速版。rg と対で「ファイル名検索」をエージェントが使う
+    pkgs.ast-grep # 構文木ベースの grep/refactor
+    pkgs.tig
+    pkgs.delta # git config から `delta` (コマンド名) で参照されている
+    pkgs.peco
+    pkgs.ripgrep # rg。コーディングエージェント用途
+    pkgs.herdr # コーディングエージェントを pane で多重化する tmux 系ターミナルマルチプレクサ
+    # herdr の通知音のために置く。単体では使わないので消さないこと。
+    # herdr は音を自前で鳴らさず paplay / aplay / ffplay を探して呼ぶ。
+    # WSL には ALSA の PCM デバイスが無く、WSLg の音声実装が PulseAudio なので
+    # paplay しか成立しない。音源が mp3 なので aplay は形式の面でも使えない。
+    pkgs.pulseaudio
+
+    # docker の TUI。native docker には Docker Desktop のような GUI が無く、
+    # コンテナ単位の状態確認・ログ・再起動をここで賄う。
+    pkgs.lazydocker
+
+    # ランタイムマネージャ本体の版を Nix で固定する。
+    # 言語ランタイム (node 等) の管理は引き続き各ツールが行う。
+    pkgs.mise
+    pkgs.fnm # nvm の置き換え。.nvmrc 互換
+    pkgs.uv # python のランタイムと venv を per-project で解決する
+
+    # ヘッドレスブラウザのスクリーンショットに日本語を出すために置く。
+    # この WSL には日本語をカバーするフォントが無く、フォールバックが DejaVu Sans に
+    # なるので、入れないと日本語のページが豆腐で埋まって実物と別物の絵になる。
+    pkgs.noto-fonts-cjk-sans
+    # Obsidian の本文を明朝体で表示するために置く。WSLg のアプリは fontconfig しか
+    # 見ないので、Windows 側の游明朝などは使えない。
+    pkgs.noto-fonts-cjk-serif
+  ];
+}

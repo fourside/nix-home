@@ -1,0 +1,6 @@
+# nix build の成果物シンボリックリンク
+result
+result-*
+
+# このマシン固有・非公開の記録。CLAUDE.md の直後に読まれる。
+CLAUDE.local.md
