@@ -45,7 +45,9 @@ Linux 側で動かす必要がある。unfree なので `flake.nix` で名前を
 自前のラッパコマンドは `.bashrc` の関数ではなく `modules/` の `writeShellScriptBin`
 で足す。`.bashrc` の関数は非対話シェルから見えないので、dash から起動される
 process-compose の各プロセス・スクリプト・コーディングエージェントの Bash から呼べない。
-既存の `clipimg()` が `.bashrc` にいるのは対話でしか使わないため。
+エイリアスや `READLINE_LINE` を書き換える関数のように、シェルの中でしか動かない定義は
+`modules/bashrc.nix` が置く断片 `~/.config/bash/nix-home.sh` に書く。業務用の構成も
+同じ形で `~/.config/bash/nix-config.sh` を置く。
 
 ## 環境（リポジトリからは読めない前提）
 
@@ -70,6 +72,8 @@ process-compose の各プロセス・スクリプト・コーディングエー�
     加えて対話非ログインシェルはそもそも `.profile` を読まない。
   - nvm 初期化を `eval "$(fnm env --use-on-cd --shell bash)"` に置換。
   - mise を Nix 版（PATH 解決の bare `mise`）で `activate`。
+  - 末尾で `~/.config/bash/nix-home.sh` と `~/.config/bash/nix-config.sh` を存在ガード付きで
+    source する 2 行。新しい環境では `.bashrc` にこの 2 行を手で足す。
 - 落とし穴: `nix.sh` は環境変数 `USER` が無いと本体を丸ごと skip する。
   クリーンシェルの検証は `env -i HOME=$HOME USER=fourside TERM=$TERM bash -li` で行うこと。
 - `fnm default` は node 26 系の最新（2026-11-12 時点で 26.13.1）。
