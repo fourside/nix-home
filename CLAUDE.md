@@ -36,7 +36,6 @@ fourside の個人用 home-manager 構成。WSL で普段使う CLI ツールを
 ## 環境
 
 - WSL2 の Ubuntu 26.04 LTS、`x86_64-linux`。Nix は daemon の無い **single-user** でインストールしてある。
-  systemd が PID1 として動いている。
 - ログインシェルは bash。**`~/.bashrc` は home-manager で管理しない。**
   `programs.bash` を有効にすると `.bash_profile` と `.profile` も生成物に置き換わり、
   Nix インストーラが `.profile` に足した `nix.sh` の source が消える。`nix` が壊れると
@@ -64,15 +63,6 @@ fourside の個人用 home-manager 構成。WSL で普段使う CLI ツールを
   `nix flake update personal` で追従する。
 - **新規ファイルは switch 前に `git add` する。** flake は未トラッキングのファイルを無視する。
   追跡済みファイルの未コミット編集は反映される。
-- **herdr の版上げは switch だけでは完結しない。** サーバは旧版のまま走り続け、protocol が
-  変わる版上げでは attach も `herdr agent list` などの CLI も `protocol_mismatch` で失敗する。
-  `herdr server stop` → `herdr` でサーバを作り直す必要があり、stop は実行中のペインを
-  全部落とす。エージェントが全部 idle かを switch の前に確かめる。switch 後に確かめるときは、
-  GC されるまで残る旧版の store path の `bin/herdr agent list` を直接呼ぶ。画面内容と
-  Claude / Codex の会話は再起動後に復元されるが、プロセスは死ぬ。
-  Nix 管理では `herdr update --handoff` が使えない。
-- **herdr の通知音**は nix 管理外の `~/.config/herdr/config.toml` の `[ui.sound] enabled` が
-  `true` でないと鳴らない。再生コマンドを後から入れた場合は `herdr server reload-config`
-  では足りず、サーバの再起動が要る。プレイヤーの有無を起動時に判定するため。
-- process-compose の設定は nix ストアへの読み取り専用シンボリックリンクなので、TUI の中から
-  変えても保存できない。nix 側を編集して switch する。
+- switch で herdr の版が上がると、protocol が変わる版では herdr のサーバを作り直すまで
+  herdr の CLI が `protocol_mismatch` で失敗する。作り直しの `herdr server stop` は
+  実行中のペインを全部落とすので、エージェントは実行せずにユーザーに伝える。

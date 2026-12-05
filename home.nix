@@ -49,6 +49,8 @@
     # herdr は音を自前で鳴らさず paplay / aplay / ffplay を探して呼ぶ。
     # WSL には ALSA の PCM デバイスが無く、WSLg の音声実装が PulseAudio なので
     # paplay しか成立しない。音源が mp3 なので aplay は形式の面でも使えない。
+    # 鳴らすには ~/.config/herdr/config.toml の [ui.sound] enabled も true にする。
+    # プレイヤーはサーバ起動時に探すので、後から入れたらサーバの再起動が要る。
     pkgs.pulseaudio
 
     # docker の TUI。native docker には Docker Desktop のような GUI が無く、
