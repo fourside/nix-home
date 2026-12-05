@@ -51,10 +51,6 @@ fourside の個人用 home-manager 構成。WSL で普段使う CLI ツールを
     source する 2 行。
 - クリーンシェルの検証は `env -i HOME=$HOME USER=fourside TERM=$TERM bash -li` で行う。
   `nix.sh` は環境変数 `USER` が無いと本体を丸ごと skip する。
-- Windows 側の Zed のテーマの正本は `zed/lcars.json`。**switch では配られない**ので、
-  編集したら `cp zed/lcars.json /mnt/c/Users/<Windows ユーザー名>/AppData/Roaming/Zed/themes/`
-  で手で配る。activation script で `/mnt/c` へ配る案は、ロールバックも GC も効かない
-  片道コピーになるので見送った。
 
 ## 運用
 
