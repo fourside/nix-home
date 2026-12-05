@@ -8,6 +8,8 @@
     ./modules/clip.nix
     ./modules/wslview.nix
     ./modules/obsidian.nix
+    ./modules/git-picker.nix
+    ./modules/bashrc.nix
   ];
 
   # home-manager 自身を CLI として使えるようにする。

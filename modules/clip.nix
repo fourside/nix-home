@@ -24,7 +24,16 @@ let
       Set-Clipboard -Value ([IO.File]::ReadAllText('$(wslpath -w "$tmp")', [Text.Encoding]::UTF8))
     " > /dev/null
   '';
+
+  # クリップボードの画像を一時ファイルに保存し、そのパスを出力する。
+  # 画像を受け取れる CLI へパスで渡すために使う。
+  clipimg = pkgs.writeShellScriptBin "clipimg" ''
+    tmp=$(${pkgs.coreutils}/bin/mktemp --suffix=.png)
+    wpath=$(wslpath -w "$tmp")
+    powershell.exe -NoProfile -Command "(Get-Clipboard -Format Image).Save('$wpath')" 2>/dev/null \
+      && echo "$tmp" || { ${pkgs.coreutils}/bin/rm -f "$tmp"; echo "no image on clipboard" >&2; exit 1; }
+  '';
 in
 {
-  home.packages = [ clip ];
+  home.packages = [ clip clipimg ];
 }
