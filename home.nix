@@ -41,6 +41,7 @@
     pkgs.git # 本体のみ。~/.gitconfig は既存のものをそのまま使う
     pkgs.gh
     pkgs.jq
+    pkgs.yq-go # yq (mikefarah 版)。jq の YAML 版で、k8s の manifest 操作に使う
     pkgs.fd # find の高速版。rg と対で「ファイル名検索」をエージェントが使う
     pkgs.ast-grep # 構文木ベースの grep/refactor
     pkgs.tig
@@ -65,6 +66,12 @@
     pkgs.mise
     pkgs.fnm # nvm の置き換え。.nvmrc 互換
     pkgs.uv # python のランタイムと venv を per-project で解決する
+
+    # k8s
+    pkgs.kubectl
+    pkgs.kubie # context/namespace の切り替えをサブシェルに閉じ込め、本番への誤操作を防ぐ
+    pkgs.k9s # k8s の TUI。調査用で、本番では --readonly で起動する
+    pkgs.argocd # ArgoCD の CLI。サーバとの minor のズレに寛容なので nixpkgs の版に任せる
 
     # ヘッドレスブラウザのスクリーンショットに日本語を出すために置く。
     # この WSL には日本語をカバーするフォントが無く、フォールバックが DejaVu Sans に
