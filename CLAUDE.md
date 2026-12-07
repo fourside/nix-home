@@ -43,6 +43,9 @@
     `.bashrc` の時点では Nix のパスがまだ無い。
   - `fnm env --use-on-cd` と `mise activate` の eval。
   - `~/.config/bash/nix-home.sh` を存在ガード付きで source する行。
+- 新しい環境で `herdr integration install claude` を手で実行する。`~/.claude/settings.json`
+  にフックを足し、Claude の session ID を herdr に報告させる。これが無いと、herdr の
+  サーバ再起動後にペインは cwd で開き直されるだけで、会話は resume されない。
 - クリーンシェルの検証は `env -i HOME=$HOME USER=fourside TERM=$TERM bash -li` で行う。
   `nix.sh` は環境変数 `USER` が無いと本体を丸ごと skip する。
 
