@@ -32,6 +32,7 @@
           {
             home.username = "fourside";
             home.homeDirectory = "/home/fourside";
+            nixHome.checkout = "/home/fourside/dev/nix-home";
             # 初回構築時の home-manager リリースに合わせる。以後は据え置き。
             home.stateVersion = "25.05";
           }
