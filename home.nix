@@ -42,11 +42,16 @@
     pkgs.gh
     pkgs.jq
     pkgs.yq-go # yq (mikefarah 版)。jq の YAML 版で、k8s の manifest 操作に使う
+    pkgs.yq-go # yq (mikefarah 版)。jq の YAML 版で、k8s の manifest 操作に使う
     pkgs.fd # find の高速版。rg と対で「ファイル名検索」をエージェントが使う
     pkgs.ast-grep # 構文木ベースの grep/refactor
     pkgs.tig
     pkgs.delta # git config から `delta` (コマンド名) で参照されている
     pkgs.peco
+    # 動画・音声の変換。yt-dlp が映像と音声の結合に使う。
+    # yt-dlp 自体は更新が速いので Nix ではなく `uv tool` で入れている。
+    # ffplay も入るが、herdr は paplay を先に探すので通知音の経路は変わらない。
+    pkgs.ffmpeg
     pkgs.ripgrep # rg。コーディングエージェント用途
     pkgs.herdr # コーディングエージェントを pane で多重化する tmux 系ターミナルマルチプレクサ
     # herdr の通知音のために置く。単体では使わないので消さないこと。
@@ -66,6 +71,12 @@
     pkgs.mise
     pkgs.fnm # nvm の置き換え。.nvmrc 互換
     pkgs.uv # python のランタイムと venv を per-project で解決する
+    # k8s
+    pkgs.kubectl
+    pkgs.kubie # context/namespace の切り替えをサブシェルに閉じ込め、本番への誤操作を防ぐ
+    pkgs.k9s # k8s の TUI。調査用で、本番では --readonly で起動する
+    pkgs.argocd # ArgoCD の CLI。サーバとの minor のズレに寛容なので nixpkgs の版に任せる
+
 
     # k8s
     pkgs.kubectl
