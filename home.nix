@@ -73,6 +73,9 @@
     # コンテナ単位の状態確認・ログ・再起動をここで賄う。
     pkgs.lazydocker
 
+    # Google Antigravity の CLI (agy)。npm には無く、公式はインストールスクリプトのみ。
+    pkgs.antigravity-cli
+
     # ランタイムマネージャ本体の版を Nix で固定する。
     # 言語ランタイム (node 等) の管理は引き続き各ツールが行う。
     pkgs.mise

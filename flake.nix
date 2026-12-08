@@ -15,7 +15,7 @@
       # 再配布が許されていないパッケージは既定で評価が拒まれる。
       # 許すのは名前を挙げたものだけにして、ほかの unfree が紛れ込んだら気づけるようにする。
       # このモジュールを取り込む側の flake も、自分の pkgs にこの一覧を許可させる必要がある。
-      allowedUnfree = [ "obsidian" ];
+      allowedUnfree = [ "obsidian" "antigravity-cli" ];
       pkgs = import nixpkgs {
         inherit system;
         config.allowUnfreePredicate = pkg: builtins.elem (nixpkgs.lib.getName pkg) allowedUnfree;

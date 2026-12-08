@@ -14,9 +14,9 @@
   Nix に入れても二重化するだけで固定にはならない。さらに `~/.nix-profile/bin` は
   `/usr/bin` より前にあるので、`python3.14 → python3.13 → … → python3` の順に名前で探す
   gcloud などのランチャが、黙って nix 側の python に切り替わる。
-- **更新の速い npm 製 AI CLI**（codex / gemini / copilot / ccusage / difit / agent-browser）は
-  package.json と lock を持つ別の npm バンドルで管理する。nixpkgs の追従が遅すぎるため。
-  agent-browser は nixpkgs にもあるが、数か月遅れる。
+- **codex** は mise（`aqua:openai/codex`、`~/.config/mise/config.toml`）で入れる。本体は
+  Rust のバイナリで、mise は GitHub Releases から npm と同じ版をすぐ取れる。nixpkgs は
+  数版遅れる。npm 版は node を経由するので、プロジェクトの `.nvmrc` の影響を受ける。
 - **docker daemon** は apt の docker-ce を使う。非 NixOS の home-manager はシステムユニットを
   置けない。rootless なら user ユニットで宣言できるが、80/443 を publish する compose に
   sysctl の緩和が要り、setuid の `newuidmap` は apt 依存のまま残るので見送った。
