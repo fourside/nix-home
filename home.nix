@@ -69,6 +69,10 @@
     pkgs.zip
     pkgs.unzip
 
+    # Claude Code の sandbox が Linux で bubblewrap と組にして呼ぶ。単体では使わない。
+    # bubblewrap は apt の /usr/bin/bwrap を使うので Nix では入れない。
+    pkgs.socat
+
     # docker の TUI。native docker には Docker Desktop のような GUI が無く、
     # コンテナ単位の状態確認・ログ・再起動をここで賄う。
     pkgs.lazydocker
