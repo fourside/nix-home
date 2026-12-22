@@ -73,6 +73,10 @@
     # コンテナ単位の状態確認・ログ・再起動をここで賄う。
     pkgs.lazydocker
 
+    # wrangler dev --remote が Cloudflare Access 配下の workers.dev に入るときに、
+    # `cloudflared access login` をブラウザログインのために呼ぶ。
+    pkgs.cloudflared
+
     # Google Antigravity の CLI (agy)。npm には無く、公式はインストールスクリプトのみ。
     pkgs.antigravity-cli
 
